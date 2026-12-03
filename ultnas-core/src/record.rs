@@ -33,11 +33,11 @@ pub struct Record {
 pub struct RecordSeal {
     /// When this record was sealed.
     pub sealed_at: DateTime<Utc>,
-    /// Hex-encoded Ed25519 public key of the sealer.
+    /// Hex-encoded public key of the sealer, as given by the caller.
     pub sealed_by: String,
-    /// Hex-encoded Ed25519 signature over the record's canonical bytes.
+    /// Hex-encoded signature, as given by the caller. Not verified yet.
     pub signature: String,
-    /// ContentId of the policy file in effect at seal time.
+    /// ContentId of the policy file at seal time, as given by the caller. Not checked yet.
     pub policy_hash: ContentId,
 }
 

@@ -99,8 +99,8 @@ Record {
 
 RecordSeal {
     sealed_at:   DateTime<Utc>
-    sealed_by:   PublicKey                   // Ed25519 public key
-    signature:   Signature                   // Ed25519 sig over canonical record bytes
+    sealed_by:   String                      // Public key, as given by the caller
+    signature:   String                      // As given by the caller; not verified
     policy_hash: ContentId                   // Hash of policy file at seal time
 }
 ```
@@ -133,11 +133,12 @@ content_id = BLAKE3(canonical_content_bytes)
 
 ## Record Sealing
 
-1. Caller provides an Ed25519 signing key
-2. `ultnas-core` serializes the record into canonical bytes
-3. A `RecordSeal` is created with timestamp, public key, and Ed25519 signature
-4. Policy file hash at seal time is embedded in the seal
-5. Seal appended to the record atomically
+1. Caller provides a public key, a signature, and the policy file's hash
+2. `Record::seal_record` stores them in a `RecordSeal` with a timestamp
+3. A record that is already sealed is refused
+
+Ultnas doesn't create or verify the signature yet; Ed25519 signing is planned
+(see Future Directions). No CLI command seals a record yet.
 
 Once sealed, record content is immutable. Metadata mutations are journaled.
 
@@ -206,8 +207,8 @@ would exceed the Unix limit (about 100 bytes), IPC is disabled with a warning.
 | Process isolation | CLI and daemon are separate OS processes |
 | Vault lock | OS file lock on `.ultnas-lock` (flock / LockFileEx) allows one daemon per vault |
 | Record integrity | BLAKE3 hash verification on every read |
-| Seal authenticity | Ed25519 signature verification |
-| Policy integrity | Policy file hash embedded in every seal |
+| Seal authenticity | None yet: seal signatures are stored but not verified |
+| Policy integrity | None yet: a seal stores the policy hash its caller gives, but nothing checks it |
 | IPC authentication | Unix: socket permissions `0600`, owned by the vault owner. Windows: named pipe, local clients only |
 
 ---
@@ -215,7 +216,7 @@ would exceed the Unix limit (about 100 bytes), IPC is disabled with a warning.
 ## Future Directions
 
 - Remote vault sync (encrypted S3-compatible / WebDAV replication)
-- M-of-N Ed25519 multisig seals
+- Ed25519 seal signatures (signing and verification), then M-of-N multisig seals
 - Redaction proofs without invalidating seals
 - WASM policy plugins (user-defined, sandboxed)
 - Tauri-based desktop GUI wrapping the daemon IPC

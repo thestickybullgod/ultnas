@@ -204,9 +204,10 @@ couldn't watch, and a full scan every 5 minutes still covers them.
 ## Also: Sealed Archiving
 
 Ultnas grew out of a content-addressed archiver, and that part remains:
-`ultnas add` stores a file in the vault under its BLAKE3 hash, records can be
-sealed, and the daemon repairs tampered sealed records too (from memory, or
-the mirror if one is configured). See `ultnas add`, `inspect`, `verify`, and
+`ultnas add` stores a file in the vault under its BLAKE3 hash, and the daemon
+repairs tampered sealed records too (from memory, or the mirror if one is
+configured). Sealing is only available through the `ultnas-core` library so
+far: no `ultnas` command seals a record, and seals aren't signed yet. See `ultnas add`, `inspect`, `verify`, and
 `ls`.
 
 ## Repository Layout

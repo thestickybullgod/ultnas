@@ -1,6 +1,6 @@
 # Ultnas — Security Model & Vulnerability Disclosure
 
-> Version: 0.1 | Last Updated: 2026-09-25
+> Version: 0.1 | Last Updated: 2026-12-03
 
 ---
 
@@ -47,9 +47,12 @@ you could do, including stopping it.
 | Primitive | Use | Library |
 |---|---|---|
 | BLAKE3 | Content addressing and every integrity check | `blake3` crate |
-| Ed25519 | Record seal signatures (archiving) | `ed25519-dalek` crate |
 
 No custom cryptographic code is written.
+
+Record seals (archiving) are not signed yet: a seal has a signature field, but
+Ultnas neither creates nor verifies signatures. A seal therefore doesn't prove
+who sealed a record. Ed25519 seal signatures are planned.
 
 ---
 
