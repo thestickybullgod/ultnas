@@ -337,7 +337,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
 <footer>
   <div class="wrap">
     <span><a href="https://github.com/thestickybullgod/ultnas">Source</a> · <a href="https://github.com/thestickybullgod/ultnas/releases">Releases</a> · <a href="https://github.com/thestickybullgod/ultnas/blob/main/docs/SECURITY.md">Security model</a></span>
-    <span>© 2026 <a href="https://www.planetarchives.org/">Planet Archives</a> · GPL-3.0-or-later</span>
+    <span>© 2026 Dustin Wayne Deen, <a href="https://www.planetarchives.org/">Planet Archives</a> · GPL-3.0-or-later</span>
   </div>
 </footer>
 
